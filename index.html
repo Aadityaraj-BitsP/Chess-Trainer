@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trainer · Play &amp; Analyze</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Trainer</h1>
+    <label class="toggle"><input id="mute" type="checkbox"> Mute</label>
+    <nav aria-label="Mode">
+      <button id="play" aria-pressed="true">Play vs. Computer</button>
+      <button id="analyze" aria-pressed="false">Analyze Game</button>
+    </nav>
+  </header>
+  <section>
+    <div class="stage">
+      <div class="tray"><strong>Computer</strong><div id="black"></div></div>
+      <div class="surface">
+        <div id="bar" hidden aria-label="Evaluation from White’s perspective" title="Positive favors White. Negative favors Black.">
+          <div id="whiteFill"></div>
+          <div id="scale" aria-hidden="true"></div>
+          <span id="barScore" aria-hidden="true">…</span>
+        </div>
+        <div id="board" role="group" aria-label="Chessboard, White at bottom">
+          <svg id="arrow" viewBox="0 0 8 8" role="img"><path/></svg>
+        </div>
+      </div>
+      <div class="tray"><strong>You</strong><div id="white"></div></div>
+      <div id="controls" hidden>
+        <output id="score" title="Positive favors White. M means mate.">…</output>
+        <button id="start" aria-label="Start">|&lt;</button>
+        <button id="prev" aria-label="Previous">&lt;</button>
+        <button id="next" aria-label="Next">&gt;</button>
+        <button id="end" aria-label="End">&gt;|</button>
+      </div>
+    </div>
+    <aside>
+      <div id="playPanel">
+        <label>Computer plays as
+          <select id="side">
+            <option value="w">White</option>
+            <option value="b" selected>Black</option>
+          </select>
+        </label>
+        <h2 id="status" role="status">Loading engine…</h2>
+        <p>Click a piece, then a highlighted square.</p>
+        <label>Level
+          <select id="elo" aria-describedby="levelHint">
+            <optgroup label="Bot practice targets">
+              <option value="1320">≈ 1300 · Nelson</option>
+              <option value="1700" selected>≈ 1500 · Antonio</option>
+            </optgroup>
+            <optgroup label="Engine Elo settings">
+              <option value="1500">Engine 1500</option>
+              <option value="1900">Engine 1900</option>
+              <option value="2000">Engine 2000</option>
+              <option value="2100">Engine 2100</option>
+              <option value="2300">Engine 2300</option>
+              <option value="2500">Engine 2500</option>
+              <option value="2700">Engine 2700</option>
+              <option value="2900">Engine 2900</option>
+              <option value="3190">Engine 3190</option>
+            </optgroup>
+          </select>
+        </label>
+        <p id="levelHint"></p>
+        <div class="row"><button id="copy">Copy PGN</button><button id="reset">Reset</button></div>
+        <button id="undo" disabled>Undo Move</button>
+        <output id="notice" role="status"></output>
+        <textarea id="manual" readonly hidden aria-label="Copy this PGN manually"></textarea>
+      </div>
+      <div id="reviewPanel" hidden>
+        <div class="reviewTools">
+          <label class="toggle"><input type="checkbox" id="showArrow" checked> Best move</label>
+          <button id="flip">Flip Board</button>
+        </div>
+        <h2 id="position"></h2>
+        <label for="pgn">Paste one game in PGN</label>
+        <textarea id="pgn" placeholder="1. e4 e5 2. Nf3 Nc6 *" spellcheck="false"></textarea>
+        <div class="row"><button id="load">Load PGN</button><button id="current">Use Play game</button></div>
+        <div id="error" role="alert"></div>
+        <button id="full">Analyze Full Game</button>
+        <progress hidden id="progress"></progress>
+        <output id="report" role="status"></output>
+      </div>
+      <div id="lineTools" hidden>
+        <div class="lineHeader">
+          <strong id="lineName">Main line</strong>
+          <button id="backMain" hidden>Back to main line</button>
+        </div>
+        <p id="hint"></p>
+        <div id="branches" aria-label="Sidelines"></div>
+      </div>
+      <h3>Moves</h3>
+      <ol id="moves"></ol>
+    </aside>
+  </section>
+</main>
+<dialog id="result" aria-labelledby="winner">
+  <form method="dialog">
+    <small>CHECKMATE</small>
+    <h2 id="winner"></h2>
+    <div class="row">
+      <button value="review">Analyze Game</button>
+      <button value="close">Close</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="promotion">
+  <form method="dialog">
+    <h3>Promote pawn to</h3>
+    <button value="q">Queen</button>
+    <button value="r">Rook</button>
+    <button value="b">Bishop</button>
+    <button value="n">Knight</button>
+  </form>
+</dialog>
+</body>
+</html>
