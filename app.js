@@ -1,4 +1,4 @@
-import { Chess } from "./vendor/chess.js";
+import { Chess } from "./vendor/chess-esm-1.4.0.js";
 
 const $ = id => document.getElementById(id);
 const play = new Chess();
